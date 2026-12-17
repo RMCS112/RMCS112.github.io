@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rodrigo Sol — Electrical engineering student at the University of Florida. Embedded systems, PCB design and mobile product development.">
+<title>Rodrigo Sol — Engineering Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#projects" class="skip">Skip to projects</a>
+<header class="site-header wrap"><a class="wordmark" href="#" aria-label="Rodrigo Sol home">RS<span>.</span></a><nav aria-label="Primary navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/RMCS112">GitHub ↗</a></nav></header>
+<main>
+<section class="intro wrap">
+<p class="eyebrow"><span class="dot"></span> UNIVERSITY OF FLORIDA · ELECTRICAL ENGINEERING</p>
+<h1>Rodrigo Sol<span>.</span></h1>
+<p class="lead">I build intelligent products at the intersection of electronics, embedded systems and software.</p>
+<div class="hero-meta"><a class="button" href="#projects">Explore my work ↓</a><span> B.S. EE · Expected 2029</span></div>
+</section>
+<section class="wrap projects" id="projects" aria-label="Selected work">
+<div class="section-head"><h2>Selected work</h2><span>01 — 02</span></div>
+<article class="feature" id="pantry-cam">
+<div class="feature-head"><div><p class="eyebrow">01 / HARDWARE &amp; EMBEDDED SYSTEMS</p><h3>Pantry Cam</h3></div><span class="badge">Prototype in development</span></div>
+<div class="product-grid">
+<figure class="hero-media"><img src="assets/pantrycam-hero.jpg" width="1600" height="1100" alt="CAD rendering of a white pantry camera enclosure with a circular camera eye"><figcaption>Version 2 enclosure · CAD render</figcaption></figure>
+<div class="product-copy"><h4>A camera that helps households keep track of what's in their pantry.</h4><p>Pantry Cam combines an ESP32-based camera, custom electronics, firmware and a mobile inventory interface. The project has progressed from a carrier board and an initial printed housing to a more integrated electronic and mechanical design.</p><div class="tags"><span>Altium Designer</span><span>KiCad</span><span>ESP32</span><span>SolidWorks</span><span>CadQuery</span><span>React Native</span></div></div>
+</div>
+<div class="architecture" aria-label="System architecture"><span>Camera + sensors</span><b>→</b><span>ESP32 firmware</span><b>→</b><span>Backend processing</span><b>→</b><span>Mobile inventory</span></div>
+<h4 class="detail-title">What changed between prototypes</h4>
+<div class="decision-grid">
+<div class="decision"><p class="eyebrow">ELECTRONICS</p><h5>From breakout boards to board-level circuitry.</h5><p>The first PCB carried breakout modules. The next revision moves battery charging and protection circuits directly onto the PCB. I also moved from Altium to KiCad with commercial use in mind.</p></div>
+<div class="decision"><p class="eyebrow">MECHANICAL</p><h5>Designing around the actual failure points.</h5><p>The first printed enclosure suffered cracked edges, brittle hooks and clips, and tight mounting clearances. The new geometry uses a nominal 2 mm shell and rounded transitions to address the cracking.</p></div>
+</div>
+<div class="evidence-head"><h4>Hardware revision study</h4><a href="assets/pantrycam_v1_v2_sheet.png" target="_blank" rel="noopener">Open full annotated sheet ↗</a></div>
+<div class="evidence-grid">
+<figure><a href="assets/1_v1_pcb.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/1_v1_pcb.png" alt="Annotated v1 Altium PCB Gerber export showing charger breakout footprint"></a><figcaption>V1 · Breakout carrier</figcaption></figure>
+<figure><a href="assets/2_v2_pcb.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/2_v2_pcb.png" alt="Annotated v2 KiCad PCB render highlighting charging and protection circuitry"></a><figcaption>V2 · Integrated electronics</figcaption></figure>
+<figure><a href="assets/3_v1_enclosure.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/3_v1_enclosure.png" alt="Exploded view of original printed enclosure with failure locations identified"></a><figcaption>V1 · Mechanical failure points</figcaption></figure>
+<figure><a href="assets/4_v2_enclosure.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/4_v2_enclosure.png" alt="Cutaway of revised enclosure showing nominal two millimeter wall and rounded edges"></a><figcaption>V2 · Redesigned shell</figcaption></figure>
+</div>
+<div class="status"><strong>Current status.</strong> The original hardware informed the redesign. The updated enclosure has not yet been print-tested; board bring-up and end-to-end validation remain important next steps.</div>
+</article>
+<article class="feature" id="spotiq">
+<div class="feature-head"><div><p class="eyebrow">02 / MOBILE PRODUCT DEVELOPMENT</p><h3>SpotIQ</h3></div><span class="badge live">Published on the App Store</span></div>
+<div class="app-grid"><div class="app-visual"><img loading="lazy" src="assets/spotiq-1.jpg" alt="SpotIQ App Store screenshot"><img loading="lazy" src="assets/spotiq-2.jpg" alt="SpotIQ App Store screenshot showing the app interface"></div><div class="product-copy"><h4>Know how busy a place is before you head there.</h4><p>Built and shipped an iOS app that maps occupancy at campus facilities and public places. SpotIQ integrates a React Native interface, a Python API, a PostgreSQL database and campus occupancy sources.</p><div class="tags"><span>React Native</span><span>Mapbox</span><span>FastAPI</span><span>PostgreSQL</span><span>Railway</span></div><a class="button" href="https://apps.apple.com/us/app/spot-iq-crowd-spotter/id6760243438">View on the App Store ↗</a></div></div>
+<div class="decision-grid"><div class="decision"><p class="eyebrow">FIRST IMPLEMENTATION</p><h5>Google Maps in a WebView</h5><p>The initial mapping approach embedded a web map in the mobile app, rather than using a native map component.</p></div><div class="decision"><p class="eyebrow">REDESIGN</p><h5>Native Mapbox SDK</h5><p>Rebuilt the app around Mapbox for native mobile rendering. This let the map fit the rest of the React Native interface instead of relying on the embedded web window.</p></div></div>
+<div class="architecture" aria-label="SpotIQ architecture"><span>Campus data</span><b>→</b><span>FastAPI + PostgreSQL</span><b>→</b><span>React Native / Mapbox</span></div>
+</article>
+</section>
+<section id="about" class="wrap about"><div><p class="eyebrow">ABOUT</p><h2>Engineering across hardware and software.</h2></div><div><p>Electrical engineering undergraduate at the University of Florida, pursuing an accelerated track with an expected graduation in spring 2029. National Merit Scholar and Certified SolidWorks Associate.</p><p>My interests include circuit design, embedded systems, AI-enabled devices and product development. I am looking for Summer 2027 engineering internships and research opportunities.</p><a href="https://github.com/RMCS112">GitHub profile ↗</a></div></section>
+</main><footer class="wrap footer"><span>Rodrigo Sol · Engineering portfolio</span><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></footer>
+</body>
+</html>
